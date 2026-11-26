@@ -1,34 +1,39 @@
 # 💸 Solpagos
 
-> **Cobrá en USDC, fácil y rápido.** Generá links de pago en la red Solana y recibí pagos con tu billetera.
+> **Cobrá en USDC, fácil y rápido.** Generá links de pago en la red Solana y recibí pagos directamente en tu billetera.
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![Solana](https://img.shields.io/badge/Solana-Devnet-9945FF?logo=solana)](https://solana.com)
-[![Neon](https://img.shields.io/badge/Neon-PostgreSQL-00E599?logo=postgresql)](https://neon.tech)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwind-css)](https://tailwindcss.com)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
+[![Solana](https://img.shields.io/badge/Solana-9945FF?style=for-the-badge&logo=solana&logoColor=white)](https://solana.com)
+[![Neon](https://img.shields.io/badge/Neon-00E599?style=for-the-badge&logo=neon&logoColor=black)](https://neon.tech)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
 ---
 
 ## 📖 ¿Qué es Solpagos?
 
-**Solpagos** es una app web para crear **links de pago** y cobrar en **USDC** (stablecoin en Solana). Conectás tu billetera (por ejemplo Phantom), creás un link con monto y descripción, lo compartís y quien paga lo hace desde su wallet. Todo queda verificado on-chain y registrado en tu dashboard.
+**Solpagos** es una aplicación web para crear **links de pago** y cobrar en **USDC**, una stablecoin disponible en Solana.
+
+Conectás tu billetera (por ejemplo, Phantom), creás un link con un monto y una descripción, lo compartís y quien lo recibe puede pagar directamente desde su wallet.
+
+Cada pago se verifica on-chain y queda registrado en tu dashboard.
 
 ### ✨ Funcionalidades
 
 | Funcionalidad | Descripción |
-|---------------|-------------|
-| 🔗 **Payment links** | Creás un link con monto (USDC) y descripción; lo copiás y lo compartís |
-| 💳 **Pago con wallet** | Quien recibe el link paga con Phantom (o wallet compatible) en un solo click |
-| 🛡 **Verificación Server-Side** | El servidor verifica la transacción en la blockchain de Solana antes de confirmarla |
-| 📊 **Dashboard seguro** | Ves tus links creados, pagos recibidos y total cobrado con autenticación criptográfica |
+|---|---|
+| 🔗 **Payment Links** | Creá links con monto en USDC y descripción para compartir fácilmente. |
+| 💳 **Pago con Wallet** | Quien recibe el link puede pagar con Phantom u otra wallet compatible. |
+| 🛡️ **Verificación Server-Side** | El servidor verifica la transacción en la blockchain de Solana antes de confirmarla. |
+| 📊 **Dashboard Seguro** | Consultá tus links creados, pagos recibidos y total cobrado mediante autenticación criptográfica. |
 
-### 🛠 Stack
+### 🛠️ Tech Stack
 
-- **Frontend:** [Next.js](https://nextjs.org) 14, React 18, Tailwind CSS
-- **Blockchain:** [Solana](https://solana.com) (devnet), [@solana/web3.js](https://solana-labs.github.io/solana-web3.js/), [SPL Token](https://spl.solana.com/token) (USDC)
-- **Wallet:** [Wallet Adapter](https://github.com/solana-labs/wallet-adapter) (Phantom y compatibles)
-- **Backend / DB:** [Neon](https://neon.tech) (PostgreSQL Serverless) o Adaptador DB Abstraído
+- **Frontend:** [Next.js](https://nextjs.org) 14, React 18 y Tailwind CSS.
+- **Blockchain:** [Solana](https://solana.com) (Devnet), [@solana/web3.js](https://solana-labs.github.io/solana-web3.js/) y [SPL Token](https://spl.solana.com/token) (USDC).
+- **Wallet:** [Solana Wallet Adapter](https://github.com/solana-labs/wallet-adapter) (Phantom y wallets compatibles).
+- **Backend / Database:** [Neon](https://neon.tech) (Serverless PostgreSQL) o adaptador de base de datos abstraído.
 
 ---
 
@@ -36,22 +41,26 @@
 
 ### Requisitos
 
-- **Node.js** 18 o superior  
-- **Base de datos Neon / PostgreSQL** (opcional para desarrollo local con fallback in-memory)
-- **Billetera** Phantom (o compatible con Wallet Adapter) en devnet
+- **Node.js:** versión 18 o superior.
+- **Base de datos:** Neon / PostgreSQL (opcional para desarrollo local con fallback in-memory).
+- **Wallet:** Phantom u otra compatible con Wallet Adapter, configurada en Devnet.
 
 ### Instalación
 
 ```bash
-# Clonar e instalar dependencias
+# Clonar el repositorio
 git clone https://github.com/pablomg-dev/sol-pagos.git
+
+# Entrar al proyecto
 cd sol-pagos
+
+# Instalar dependencias
 npm install
 ```
 
 ### Variables de entorno
 
-Creá un archivo `.env.local` en la raíz guiándote con `.env.example`:
+Creá un archivo `.env.local` en la raíz del proyecto tomando como referencia `.env.example`:
 
 ```env
 DATABASE_URL=postgres://usuario:password@ep-cool-name.us-east-2.aws.neon.tech/neondb?sslmode=require
@@ -71,7 +80,7 @@ Abrí [http://localhost:3000](http://localhost:3000) y conectá tu wallet.
 
 ## 📁 Estructura del proyecto
 
-```
+```text
 solpagos/
 ├── app/
 │   ├── api/
@@ -87,7 +96,7 @@ solpagos/
 ├── lib/
 │   ├── auth.ts           # Verificación de firmas criptográficas ed25519
 │   ├── db.ts             # Capa de abstracción de base de datos
-│   └── solana-verifier.ts# Verificación on-chain en Solana
+│   └── solana-verifier.ts # Verificación on-chain en Solana
 ├── public/
 └── package.json
 ```
@@ -97,12 +106,12 @@ solpagos/
 ## 📜 Scripts disponibles
 
 | Comando | Descripción |
-|--------|-------------|
-| `npm run dev` | Servidor de desarrollo (Next.js) |
-| `npm run build` | Build de producción |
-| `npm run start` | Servidor de producción |
-| `npm run lint` | Ejecutar ESLint |
+|---|---|
+| `npm run dev` | Inicia el servidor de desarrollo (Next.js). |
+| `npm run build` | Genera el build de producción. |
+| `npm run start` | Inicia el servidor de producción. |
+| `npm run lint` | Ejecuta ESLint. |
 
 ---
 
-*Hecho con Solana y Next.js.*
+**Hecho con Solana y Next.js.** 💜
