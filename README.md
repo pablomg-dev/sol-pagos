@@ -1,6 +1,8 @@
 # 💸 Solpagos
 
-> **Cobrá en USDC, fácil y rápido.** Generá links de pago en la red Solana y recibí pagos directamente en tu billetera.
+> **Accept USDC payments, easily and instantly.** Generate payment links on the Solana network and receive payments directly into your wallet.
+
+## 🛠️ Tech Stack
 
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
@@ -9,109 +11,75 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
----
+## ✨ Features
 
-## 📖 ¿Qué es Solpagos?
+- **Payment links:** Create payment links to receive USDC.
+- **Solana integration:** Process payments on the Solana blockchain.
+- **Wallet connection:** Connect your Solana wallet to manage payments.
+- **Payment verification:** Verify transactions on-chain.
+- **Dashboard:** Manage and track your payment activity.
 
-**Solpagos** es una aplicación web para crear **links de pago** y cobrar en **USDC**, una stablecoin disponible en Solana.
+## 🚀 Getting Started
 
-Conectás tu billetera (por ejemplo, Phantom), creás un link con un monto y una descripción, lo compartís y quien lo recibe puede pagar directamente desde su wallet.
+### Prerequisites
 
-Cada pago se verifica on-chain y queda registrado en tu dashboard.
+- Node.js
+- pnpm
+- A Solana wallet
+- A Neon PostgreSQL database
 
-### ✨ Funcionalidades
+### Installation
 
-| Funcionalidad | Descripción |
-|---|---|
-| 🔗 **Payment Links** | Creá links con monto en USDC y descripción para compartir fácilmente. |
-| 💳 **Pago con Wallet** | Quien recibe el link puede pagar con Phantom u otra wallet compatible. |
-| 🛡️ **Verificación Server-Side** | El servidor verifica la transacción en la blockchain de Solana antes de confirmarla. |
-| 📊 **Dashboard Seguro** | Consultá tus links creados, pagos recibidos y total cobrado mediante autenticación criptográfica. |
+1. Clone the repository:
 
-### 🛠️ Tech Stack
+   ```bash
+   git clone <repository-url>
+   cd solpagos
+   ```
 
-- **Frontend:** [Next.js](https://nextjs.org) 14, React 18 y Tailwind CSS.
-- **Blockchain:** [Solana](https://solana.com) (Devnet), [@solana/web3.js](https://solana-labs.github.io/solana-web3.js/) y [SPL Token](https://spl.solana.com/token) (USDC).
-- **Wallet:** [Solana Wallet Adapter](https://github.com/solana-labs/wallet-adapter) (Phantom y wallets compatibles).
-- **Backend / Database:** [Neon](https://neon.tech) (Serverless PostgreSQL) o adaptador de base de datos abstraído.
+2. Install dependencies:
 
----
+   ```bash
+   pnpm install
+   ```
 
-## 🚀 Empezar
+3. Configure your environment variables:
 
-### Requisitos
+   Create a `.env.local` file in the project root and add the required variables:
 
-- **Node.js:** versión 18 o superior.
-- **Base de datos:** Neon / PostgreSQL (opcional para desarrollo local con fallback in-memory).
-- **Wallet:** Phantom u otra compatible con Wallet Adapter, configurada en Devnet.
+   ```env
+   DATABASE_URL=
+   ```
 
-### Instalación
+4. Run the development server:
 
-```bash
-# Clonar el repositorio
-git clone https://github.com/pablomg-dev/sol-pagos.git
+   ```bash
+   pnpm dev
+   ```
 
-# Entrar al proyecto
-cd sol-pagos
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-# Instalar dependencias
-npm install
-```
-
-### Variables de entorno
-
-Creá un archivo `.env.local` en la raíz del proyecto tomando como referencia `.env.example`:
-
-```env
-DATABASE_URL=postgres://usuario:password@ep-cool-name.us-east-2.aws.neon.tech/neondb?sslmode=require
-NEXT_PUBLIC_SOLANA_RPC_URL=https://api.devnet.solana.com
-NEXT_PUBLIC_USDC_MINT=4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU
-```
-
-### Ejecutar en desarrollo
-
-```bash
-npm run dev
-```
-
-Abrí [http://localhost:3000](http://localhost:3000) y conectá tu wallet.
-
----
-
-## 📁 Estructura del proyecto
+## 📁 Project Structure
 
 ```text
 solpagos/
-├── app/
-│   ├── api/
-│   │   ├── dashboard/    # API autenticada del dashboard
-│   │   ├── links/        # API de links de pago
-│   │   └── payments/     # API de verificación de transacciones
-│   ├── page.tsx          # Inicio + conexión wallet
-│   ├── crear/page.tsx    # Crear payment link
-│   ├── pagar/[slug]/     # Página de pago por link
-│   ├── dashboard/        # Links creados + pagos recibidos
-│   ├── layout.tsx
-│   └── providers.tsx     # Wallet + contexto
-├── lib/
-│   ├── auth.ts           # Verificación de firmas criptográficas ed25519
-│   ├── db.ts             # Capa de abstracción de base de datos
-│   └── solana-verifier.ts # Verificación on-chain en Solana
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   └── ...
 ├── public/
-└── package.json
+├── .env.example
+├── package.json
+└── README.md
 ```
 
----
+## 🔗 Solana Network
 
-## 📜 Scripts disponibles
+The project is configured to work with **Solana Devnet** for development and testing.
 
-| Comando | Descripción |
-|---|---|
-| `npm run dev` | Inicia el servidor de desarrollo (Next.js). |
-| `npm run build` | Genera el build de producción. |
-| `npm run start` | Inicia el servidor de producción. |
-| `npm run lint` | Ejecuta ESLint. |
+For more information, visit the [Solana documentation](https://solana.com/docs).
 
----
+## 📜 License
 
-**Hecho con Solana y Next.js.** 💜
+This project is available under the MIT License.
